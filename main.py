@@ -5,11 +5,13 @@ import logging
 from aiogram import Bot, Dispatcher, F, types
 from aiogram.filters import Command
 
+from aiogram.client.session.aiohttp import AiohttpSession
+from config import PROXY_URL
 from data import chatgpt_answer
 
 
 from config import TOKEN
-
+session = AiohttpSession(proxy=PROXY_URL)
 
 
 dp = Dispatcher()
@@ -30,7 +32,7 @@ async def chat(message: types.Message):
 
 
 async def main():
-    bot = Bot(token=TOKEN)
+    bot = Bot(token=TOKEN, session=session)
     await dp.start_polling(bot)
 
 
